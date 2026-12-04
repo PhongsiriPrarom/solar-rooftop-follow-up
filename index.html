@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#54208c"><meta name="description" content="ระบบติดตามงานโซลาร์เซลล์ ค้นหาลูกค้าและติดตาม Flowchart">
+<title>Solar Tracker | ระบบติดตามงานโซลาร์เซลล์</title>
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head><body>
+<header class="topbar"><a class="brand" href="./"><img src="./assets/logo.svg" alt="Solar Tracker"><span class="brand-copy"><b>ระบบติดตามงานโซลาร์เซลล์</b><small>พื้นที่บริการสาขาสันกำแพง • ระบบติดตามความคืบหน้า</small></span></a>
+<div class="top-actions"><span id="authState" class="auth-state">บุคคลทั่วไป · ดูอย่างเดียว</span><button id="loginBtn" class="btn btn-white">เข้าสู่ระบบ Google</button><button id="logoutBtn" class="btn btn-outline hidden">ออกจากระบบ</button></div></header>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">SOLAR PROJECT TRACKING</div><h1>ติดตามงานโซลาร์เซลล์<br><em>ครบทุกขั้นตอน</em></h1><p>ตรวจสอบความคืบหน้าตั้งแต่รับเรื่อง สำรวจ ออกแบบ ติดตั้ง จนถึงอนุมัติขายไฟฟ้า</p><div class="hero-pills"><span>✓ ดูสถานะได้ทุกที่</span><span>✓ ขั้นตอนโปร่งใส</span><span>✓ ติดตามง่าย</span></div></div><img class="hero-mascot" src="./assets/mascot.png" alt="มาสคอตพลังงานโซลาร์เซลล์"></section>
+<main class="container"><div class="notice"><b>ข้อมูลสาธารณะ:</b> ทุกคนค้นหาและดูสถานะงานได้โดยไม่ต้อง Login ส่วนการเพิ่ม/แก้ไขทำได้เฉพาะเจ้าของลูกค้ารายนั้น (ผู้ที่ Login Google แล้วสร้างลูกค้าไว้) โปรดอย่าบันทึกเบอร์โทร เลขบัตรประชาชน หรือข้อมูลส่วนบุคคลลงในระบบ</div>
+<section class="toolbar"><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="ค้นหาชื่อลูกค้า หรือเลขที่งาน..." aria-label="ค้นหาลูกค้า"></div><div class="toolbar-actions"><button id="seedBtn" class="btn btn-soft hidden">สร้างข้อมูลตัวอย่าง</button><button id="addBtn" class="btn btn-primary hidden">＋ เพิ่มลูกค้า</button></div></section>
+<div class="layout"><aside class="card customer-panel"><div class="panel-title"><h2>รายชื่อลูกค้า</h2><span id="countLabel" class="count">0 ราย</span></div><div id="customerList" class="customer-list"><div class="empty">กำลังเชื่อมต่อฐานข้อมูล…</div></div></aside>
+<section class="card content-panel"><div id="detail"><div class="empty large"><img src="./assets/mascot.png" alt=""><h2>เลือกชื่อลูกค้าเพื่อดูความคืบหน้า</h2><p>สถานะงานจะแสดงเป็น Flowchart พร้อมรายการงานย่อย</p></div></div></section></div>
+</main><footer>Solar Tracker · ระบบติดตามงานโซลาร์เซลล์ · เว็บไซต์ติดตามงาน ไม่ใช่ช่องทางยื่นคำขออย่างเป็นทางการของการไฟฟ้า</footer>
+<div id="modalRoot" class="modal-root" aria-live="polite"></div><div id="toast" class="toast" role="status"></div>
+<script type="module" src="./app.js"></script></body></html>

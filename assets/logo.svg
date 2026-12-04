@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60">
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#54208c"/><stop offset="1" stop-color="#97005d"/></linearGradient></defs>
+<rect x="1" y="1" width="58" height="58" rx="15" fill="url(#g)"/>
+<path d="M32 8 18 33h12l-3 19 18-28H33z" fill="#f4c542" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="72" y="27" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#54208c">SOLAR TRACKER</text>
+<text x="72" y="46" font-family="Arial,sans-serif" font-size="10" font-weight="600" fill="#6b6474">SAN KAMPHAENG • PEA STYLE</text></svg>

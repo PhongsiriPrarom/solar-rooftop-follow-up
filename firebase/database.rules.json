@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "customers": {
+      ".read": true,
+      ".indexOn": ["createdAt", "ownerUid"],
+      "$customerId": {
+        // สร้างใหม่: ต้อง login และตั้ง ownerUid = uid ของตัวเอง
+        // แก้ไข/ลบ: เฉพาะ uid ที่เป็น ownerUid เดิมของลูกค้ารายนั้น
+        ".write": "auth != null && (data.exists() ? data.child('ownerUid').val() === auth.uid : newData.child('ownerUid').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['name', 'ownerUid', 'createdAt']) && newData.child('ownerUid').val() === (data.exists() ? data.child('ownerUid').val() : auth.uid)",
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+        "code": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "publicLocation": { ".validate": "newData.isString() && newData.val().length <= 200" },
+        "systemSize": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "ownerName": { ".validate": "newData.isString() && newData.val().length <= 120" }
+      }
+    },
+
+    "audit": {
+      "$customerId": {
+        // ประวัติการแก้ไข อ่าน/เขียนได้เฉพาะเจ้าของลูกค้ารายนั้น
+        ".read": "auth != null && root.child('customers').child($customerId).child('ownerUid').val() === auth.uid",
+        ".write": "auth != null && root.child('customers').child($customerId).child('ownerUid').val() === auth.uid"
+      }
+    }
+  }
+}
